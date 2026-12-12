@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0c0f; --bg2: #16181d; --panel: rgba(18,20,25,.9); --ink: #f4f5f7; --mute: #a3a9b4;
+  --line: #2a2e36; --acc: #4aa8ff; --warm: #f0b45f; --on: #ffffff;
+  --grad: linear-gradient(135deg, #2563eb, #38bdf8); --glow: rgba(56,140,248,.45);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f6f9; --bg2: #ffffff; --panel: rgba(255,255,255,.92); --ink: #16202b; --mute: #556375;
+  --line: #cdd5df; --acc: #0b6bb5; --warm: #a35a00; --on: #ffffff;
+  --grad: linear-gradient(135deg, #1d4ed8, #0ea5e9); --glow: rgba(14,120,200,.3);
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+html, body, #root { margin: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 0%, var(--bg2), var(--bg) 65%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  line-height: 1.55;
+}
+.btn-grad { background: var(--grad); color: #fff; box-shadow: 0 6px 24px var(--glow); }
+.btn-grad:hover { filter: brightness(1.08); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; } }
